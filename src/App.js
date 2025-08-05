@@ -37,6 +37,7 @@ const getLocalCssSelector = (el) => {
 
 const App = () => {
   const [htmlContent, setHtmlContent] = useState("");
+  const [apiKey, setApiKey] = useState("");
   const [parentSelector, setParentSelector] = useState("");
   const [nameSelector, setNameSelector] = useState("");
   const [linkSelector, setLinkSelector] = useState("");
@@ -200,7 +201,7 @@ const App = () => {
       const payload = {
         contents: [{ role: "user", parts: [{ text: prompt }] }],
       };
-      const apiKey = ""; // ← Вставьте ваш ключ
+
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
       const response = await fetch(apiUrl, {
         method: "POST",
@@ -341,6 +342,13 @@ const App = () => {
       <div className="main-card">
         <h1 className="main-title">WebScraper Pro</h1>
         <p className="subtitle">Интеллектуальный парсер с AI-подсказками</p>
+
+        {!apiKey && (
+          <div className="error-alert">
+            <strong> Внимание:</strong> Не указан API-ключ Gemini. Суммирование
+            недоступно.
+          </div>
+        )}
 
         <div className="alert">
           <strong>Важно:</strong> Вставьте HTML-код вручную. Для реального

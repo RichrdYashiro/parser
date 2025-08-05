@@ -397,6 +397,24 @@ img {
   transform: translateY(-2px);
   box-shadow: 0 8px 15px rgba(14, 165, 233, 0.3);
 }
+.error-alert {
+  background: #feebeb;
+  border: 1px solid #f56565;
+  color: #c53030;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 6px solid #c53030;
+}
+
+.error-alert strong {
+  color: #b31b1b;
+  display: inline-flex;
+  align-items: center;
+}
 
 /* Модальное окно */
 .modal-overlay {
